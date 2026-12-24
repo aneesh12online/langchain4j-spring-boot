@@ -1,0 +1,16 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:h2:mem:fernhill;DB_CLOSE_DELAY=-1}
+  sql:
+    init:
+      mode: always
+
+langchain4j:
+  open-ai:
+    chat-model:
+      api-key: ${OPENAI_API_KEY}
+      model-name: ${OPENAI_MODEL:gpt-6-luna}
+
+fernhill:
+  memory:
+    max-messages: 20

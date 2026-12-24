@@ -1,0 +1,28 @@
+spring:
+  config:
+    import: optional:file:.env[.properties]
+  datasource:
+    url: ${DB_URL:jdbc:h2:mem:support;DB_CLOSE_DELAY=-1}
+    username: ${DB_USER:sa}
+    password: ${DB_PASSWORD:}
+  sql:
+    init:
+      mode: always
+  security:
+    user:
+      name: ${DEMO_USER:anna}
+      password: ${DEMO_PASSWORD:change-me}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
+langchain4j:
+  open-ai:
+    chat-model:
+      api-key: ${OPENAI_API_KEY}
+      model-name: ${OPENAI_MODEL:gpt-6-luna}
+      reasoning-effort: ${OPENAI_REASONING:none} # gpt-6-luna accepts tools only without reasoning
+      timeout: 45s
+      max-retries: 1
+      max-completion-tokens: 600

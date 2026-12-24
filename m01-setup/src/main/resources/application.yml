@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: fernhill-setup
+  profiles:
+    default: openai
+---
+spring:
+  config:
+    activate:
+      on-profile: openai
+langchain4j:
+  open-ai:
+    chat-model:
+      api-key: ${OPENAI_API_KEY}
+      model-name: ${OPENAI_MODEL:gpt-6-luna}
+      timeout: 60s
+      max-retries: 2
+---
+spring:
+  config:
+    activate:
+      on-profile: ollama
+langchain4j:
+  ollama:
+    chat-model:
+      base-url: ${OLLAMA_URL:http://localhost:11434}
+      model-name: ${OLLAMA_MODEL:llama3.1}
+      timeout: 120s

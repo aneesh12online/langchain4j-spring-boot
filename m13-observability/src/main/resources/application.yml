@@ -1,0 +1,20 @@
+langchain4j:
+  open-ai:
+    chat-model:
+      api-key: ${OPENAI_API_KEY}
+      model-name: ${OPENAI_MODEL:gpt-6-luna}
+      reasoning-effort: ${OPENAI_REASONING:none} # gpt-6-luna accepts tools only without reasoning
+      log-requests: false   # prompts can contain personal data
+      log-responses: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
+
+fernhill:
+  ai:
+    # price per million tokens; copy the current numbers from your provider's price list
+    input-price: 1.00
+    output-price: 4.00

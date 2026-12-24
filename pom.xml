@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-parent</artifactId>
+    <version>4.2.1</version>
+    <relativePath/>
+  </parent>
+  <groupId>com.example.fernhill</groupId>
+  <artifactId>langchain4j-spring-boot-book</artifactId>
+  <version>1.0.0</version>
+  <packaging>pom</packaging>
+  <name>LangChain4j with Spring Boot - companion code</name>
+
+  <properties>
+    <java.version>21</java.version>
+    <langchain4j.version>1.25.0</langchain4j.version>
+    <langchain4j.community.version>1.25.0-beta35</langchain4j.community.version>
+  </properties>
+
+  <modules>
+    <module>m00-test-support</module>
+    <module>m01-setup</module>
+    <module>m02-chat-streaming</module>
+    <module>m03-ai-services</module>
+    <module>m04-memory</module>
+    <module>m05-structured</module>
+    <module>m06-testing</module>
+    <module>m07-embeddings-rag</module>
+    <module>m08-tools</module>
+    <module>m09-mcp</module>
+    <module>m10-guardrails</module>
+    <module>m11-agentic</module>
+    <module>m12-supervisor-hitl</module>
+    <module>m13-observability</module>
+    <module>m14-web-streaming</module>
+    <module>m15-security-caching</module>
+    <module>m16-capstone</module>
+    <module>m17-spring-ai</module>
+  </modules>
+
+  <dependencyManagement>
+    <dependencies>
+      <!-- one version for core, providers, starters and the beta modules -->
+      <dependency>
+        <groupId>dev.langchain4j</groupId>
+        <artifactId>langchain4j-bom</artifactId>
+        <version>${langchain4j.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <!-- community modules, released with their own BOM -->
+      <dependency>
+        <groupId>dev.langchain4j</groupId>
+        <artifactId>langchain4j-community-bom</artifactId>
+        <version>${langchain4j.community.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <dependency>
+        <groupId>com.example.fernhill</groupId>
+        <artifactId>m00-test-support</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
+  <dependencies>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>dev.langchain4j</groupId>
+      <artifactId>langchain4j-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+</project>

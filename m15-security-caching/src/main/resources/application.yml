@@ -1,0 +1,21 @@
+spring:
+  config:
+    import: optional:file:.env[.properties]
+  mvc:
+    problemdetails:
+      enabled: true
+  cache:
+    cache-names: faq
+    caffeine:
+      spec: maximumSize=1000,expireAfterWrite=6h
+langchain4j:
+  open-ai:
+    chat-model:
+      api-key: ${OPENAI_API_KEY}
+      model-name: ${OPENAI_MODEL:gpt-6-luna}
+      max-completion-tokens: 500
+fernhill:
+  limits:
+    questions-per-minute: 10
+    tokens-per-day: 50000
+    max-question-length: 1000
